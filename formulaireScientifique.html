@@ -1,0 +1,65 @@
+<?php
+// Construction de l'URL d'action du formulaire en fonction de la présence d'un identifiant (modification ou ajout)
+$action = $id ? "index.php?action={$cible}&id={$id}" : "index.php?action={$cible}";
+
+// Début du contenu HTML du formulaire (utilisation de heredoc pour insérer du HTML dans une variable)
+$corps = <<<EOT
+  <form method="post" action="{$action}" enctype="multipart/form-data" name="formulaireScientifique">
+    <!-- Formulaire de type POST avec envoi de fichiers (multipart/form-data) -->
+
+    <table>
+        <!-- Champ pour le nom et prénom du scientifique -->
+        <tr>
+            <td><label>Nom</label></td>
+            <td><input type="text" name="nom" placeholder="Saisir le nom et prénom" value="{$nom}"></td>
+        </tr>
+
+        <!-- Champ pour la date de naissance -->
+        <tr>
+            <td><label>Date de Naissance</label></td>
+            <td><input type="text" name="dateN" placeholder="jj-mm-aaaa" value="{$dateN}"></td>
+        </tr>
+
+        <!-- Champ pour le lieu de naissance -->
+        <tr>
+            <td><label>Lieu de Naissance</label></td>
+            <td><input type="text" name="lieu" placeholder="Saisir le lieu de naissance" value="{$lieu}"></td>
+        </tr>
+
+        <!-- Champ pour la date de décès (facultatif) -->
+        <tr>
+            <td><label>Date de Décès</label></td>
+            <td><input type="text" name="dateD" placeholder="jj-mm-aaaa (optionnel)" value="{$dateD}"></td>
+        </tr>
+
+        <!-- Champ pour le domaine de recherche -->
+        <tr>
+            <td><label>Domaine de Recherche</label></td>
+            <td><input type="text" name="domaine" placeholder="Saisir le domaine de recherche" value="{$domaine}"></td>
+        </tr>
+
+        <!-- Champ pour la contribution principale (zone de texte) -->
+        <tr>
+            <td><label>Contribution Principale</label></td>
+            <td>
+                <textarea name="contr" placeholder="Décrivez la contribution principale" rows="4" cols="40">{$contr}</textarea>
+            </td>
+        </tr>
+
+        <!-- Champ pour le téléchargement d'une image (facultatif) -->
+        <tr>
+            <td><label>Photo (optionnel)</label></td>
+            <td><input type="file" name="image"></td>
+        </tr>
+
+        <!-- Bouton de soumission du formulaire -->
+        <tr>
+            <td colspan="2" style="text-align: center;">
+                <input type="submit" name="valider_modif" value="Valider">
+            </td>
+        </tr>
+    </table>
+  </form>
+EOT;
+?>
+
